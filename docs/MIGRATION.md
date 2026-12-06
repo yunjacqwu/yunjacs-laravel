@@ -136,6 +136,21 @@ Migrasi 002–005 di proyek lama belum diketahui statusnya di database. Cek dulu
    - Akun uji `tes-akun@example.test` dan `dup@example.test` beserta 13 pesanan ada di `toko_online_test`. Boleh dihapus kapan saja.
    - `public/build` dibangun ulang dengan `npm run build` (folder ini di-ignore git).
 
+14. **Admin panel** (`/admin`, hanya role `admin`). Dipindah dari `adminpanel/` ke Laravel dengan Tailwind. Halamannya: Dashboard (4 angka), Products (daftar, tambah, ubah, hapus, upload gambar), Categories (daftar, tambah, ubah, hapus), Orders (daftar semua baris pesanan), Users (daftar, tambah, ubah termasuk role, hapus).
+   - `EnsureAdmin` (alias `admin`): tamu ke login, user biasa 403. Login admin langsung ke `/admin`.
+   - Aturan dari `code.php` lama dipertahankan: status dan trending disimpan `1`/`0`; harga tetap teks dengan titik (`6.499.000`); password user kosong saat ubah berarti tidak diganti.
+   - Perubahan kecil: status yang di versi lama salah membaca kolom `quantity` sekarang membaca kolom `status`. Hapus user sendiri ditolak. Pesan sukses pindah ke halaman daftar, bukan kembali ke form. Tidak ada paginasi. Cek email tersedia lewat AJAX dihapus, validasi unik dilakukan saat submit.
+   - Status produk (Show/Hide) dan trending kategori tidak dibaca oleh toko, sama seperti versi lama.
+   - Diverifikasi: semua 11 view admin dirender dengan data palsu (tanpa tulis DB). Tamu ke `/admin` dapat 302 ke login. User biasa dapat 403 di semua halaman admin.
+   - Diuji dengan login admin di `toko_online_test` (role `tes-akun@example.test` diubah ke `admin`, hanya di database uji): Dashboard, Products, Orders, Users, dan form tambah user/kategori, semua 200. Pengecekan 404 dan 403 juga sesuai. **Belum diuji:** tulis data (tambah/ubah/hapus, upload gambar). `categories` tidak ada di `toko_online_test`, jadi halaman produk baru dan daftar kategori memberi 500 di sana. Di `toko_online` tabel itu ada (4 baris).
+
+15. **Home** (`/`). Menggantikan welcome bawaan Laravel. Isinya: hero (gambar Yeezy, teks, tombol Shop), Featured Products (8 produk pertama), banner Repair Service, New Arrivals (8 produk berikutnya), dua promo box, dan tiga tile promo. Kartu produk memakai `partials/product-card`.
+   - Route `/` memakai `HomeController@index`. `welcome.blade.php` dihapus.
+   - Gambar dari `img/home` dan `img/banner` (b2, b4, b7, b10, b17, b18) disalin ke `public/img`.
+   - Diverifikasi: 200 untuk `/`, 16 kartu produk, semua aset memberi 200. Screenshot 1440px dibandingkan dengan `design/Home.png`: sesuai, setelah box promo dan tile diperbaiki.
+   - Perbedaan dari versi lama: halaman ini publik (versi lama mengarahkan ke login). Produk diurutkan berdasarkan id, karena versi lama tidak memakai ORDER BY. Animasi muncul bertahap (`arrive`) tidak dibawa. Judul tile promo dibuat sederhana (satu ukuran).
+   - **Belum diuji:** mobile.
+
 ## Catatan verifikasi
 
 - Halaman yang memakai session gagal dengan 500 karena driver `database` dan tabel `sessions` belum ada di `toko_online`. Tes dijalankan dengan `SESSION_DRIVER=file php artisan serve`, tanpa mengubah `.env`. Keputusan driver session ada di bagian "Keputusan".
@@ -143,7 +158,7 @@ Migrasi 002–005 di proyek lama belum diketahui statusnya di database. Cek dulu
 
 ## Langkah berikutnya
 
-**Langkah berikutnya: Admin panel**, atau keputusan terbuka di bawah, sesuai urutan di dokumen. Sebelumnya: langkah 13 (Profile, Orders, Order details, Settings) sudah selesai.
+**Langkah berikutnya:** tes tulis di admin panel (tambah, ubah, hapus, upload), lalu keputusan terbuka di bawah. Langkah 13 dan 14 sudah dikerjakan.
 
 **Urutan halaman sesudah About:** Contact → Shop → Detail produk → Cart → Checkout → Login/Register → Profile, Orders, Order details, Settings → Admin panel.
 
@@ -162,7 +177,7 @@ Halaman yang butuh login dikerjakan belakangan. Sistem login di proyek lama mema
 1. Tinggi header: ikuti Figma (87px) atau proyek lama (69px).
 2. Ekstensi PHP `intl` belum aktif di XAMPP. Laravel memakainya untuk beberapa fungsi format. Mengaktifkannya berarti mengubah `C:\xampp\php\php.ini` yang juga dipakai situs lama.
 3. Testimoni di About masih teks placeholder. Carousel di About belum dibuat.
-4. Admin panel: tetap terpisah atau ikut dipindah.
+4. ~~Admin panel: tetap terpisah atau ikut dipindah.~~ Diputuskan: dipindah ke Laravel (lihat langkah 14).
 5. Session: `.env` memakai driver `database`, tapi tabel `sessions` belum ada. Pilih: buat migrasi session (setelah skema ditinjau), atau pakai `file` untuk sementara.
 6. Shop lama juga mengarahkan ke login jika belum login. Versi Laravel dibuat publik, sama seperti About dan Contact.
-7. Upload produk: admin panel masih menulis ke `C:\xampp\htdocs\yunjacs-shoe-website\adminpanel\uploads\product`. Gambar di `public/uploads/product` adalah salinan. Produk baru tidak muncul di Laravel sampai ada keputusan (symlink, admin dipindah, atau sinkronisasi).
+7. ~~Upload produk~~ Terselesaikan dengan langkah 14: admin Laravel menulis ke `public/uploads/product`. Catatan lama: admin panel masih menulis ke `C:\xampp\htdocs\yunjacs-shoe-website\adminpanel\uploads\product`. Gambar di `public/uploads/product` adalah salinan. Produk baru tidak muncul di Laravel sampai ada keputusan (symlink, admin dipindah, atau sinkronisasi).

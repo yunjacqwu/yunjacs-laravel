@@ -29,6 +29,11 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
+        // Admins land on the admin panel, as the old login sent them there
+        if ($request->user()->role === 'admin') {
+            return redirect()->intended(route('admin.dashboard'));
+        }
+
         return redirect()->intended('/');
     }
 
