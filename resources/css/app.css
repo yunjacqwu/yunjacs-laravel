@@ -73,6 +73,51 @@
     background: #097642;
 }
 
+/* Guest header: Login (filled) and Register (outlined), same green and radius as the page buttons.
+   Selectors are doubled so they beat the link rules above. */
+#navbar li.auth-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 8px;
+}
+
+#navbar li a.auth-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 96px;
+    height: 44px;
+    padding: 0 22px;
+    border: 2px solid #097642;
+    border-radius: 10px;
+    background: #fff;
+    color: #097642;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 2px 6px rgba(9, 118, 66, 0.12);
+}
+
+#navbar li a.auth-btn::after {
+    content: none;
+}
+
+#navbar li a.auth-btn:hover {
+    background: #097642;
+    color: #fff;
+}
+
+#navbar li a.auth-login {
+    background: #097642;
+    color: #fff;
+}
+
+#navbar li a.auth-login:hover {
+    background: #075f34;
+    border-color: #075f34;
+}
+
 #navbar li i {
     font-size: 18px;
     padding-bottom: 5px;

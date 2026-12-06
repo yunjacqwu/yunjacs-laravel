@@ -19,14 +19,25 @@
             </li>
             <li><a class="{{ request()->is('about') ? 'active' : '' }}" href="{{ url('/about') }}">About</a></li>
             <li><a class="{{ request()->is('contact') ? 'active' : '' }}" href="{{ url('/contact') }}">Contact</a></li>
-            <li id="lg-bag"><a class="{{ request()->is('cart') ? 'active' : '' }}" href="{{ url('/cart') }}" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i></a></li>
-            <li id="profile-link"><a class="{{ request()->is('profile') ? 'active' : '' }}" href="{{ url('/profile') }}" aria-label="Profile"><i class="bi bi-person-circle"></i></a></li>
+            @auth
+                <li id="lg-bag"><a class="{{ request()->is('cart') ? 'active' : '' }}" href="{{ url('/cart') }}" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i></a></li>
+            @endauth
+            @auth
+                <li id="profile-link"><a class="{{ request()->is('profile') ? 'active' : '' }}" href="{{ url('/profile') }}" aria-label="Profile"><i class="bi bi-person-circle"></i></a></li>
+            @else
+                <li class="auth-group">
+                    <a class="auth-btn auth-login hover-btn" href="{{ route('login') }}">Login</a>
+                    <a class="auth-btn auth-register hover-btn" href="{{ route('register') }}">Register</a>
+                </li>
+            @endauth
             <a href="#" id="close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></a>
         </ul>
     </div>
 
     <div id="mobile">
-        <a href="{{ url('/cart') }}" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i></a>
+        @auth
+            <a href="{{ url('/cart') }}" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i></a>
+        @endauth
         <i id="bar" class="fa-solid fa-bars" role="button" aria-label="Open menu"></i>
     </div>
 </header>

@@ -33,7 +33,7 @@
                 </div>
             </div>
 
-            <button type="button" class="hover-btn mt-3 h-[52px] rounded-[10px] bg-accent px-8 text-base font-bold text-white enabled:hover:bg-[#075f34] disabled:cursor-not-allowed disabled:bg-[#9e9e9e]" id="add-to-cart-btn" data-product-id="{{ $product->id }}" data-add-url="{{ url('/cart/add') }}" data-cart-url="{{ url('/cart') }}" data-login-url="{{ route('login') }}" @disabled(! $inStock)>{{ $inStock ? 'Add To Cart' : 'Out of stock' }}</button>
+            <button type="button" class="hover-btn mt-3 h-[52px] rounded-[10px] bg-accent px-8 text-base font-bold text-white enabled:hover:bg-[#075f34] disabled:cursor-not-allowed disabled:bg-[#9e9e9e]" id="add-to-cart-btn" data-product-id="{{ $product->id }}" data-add-url="{{ url('/cart/add') }}" data-cart-url="{{ url('/cart') }}" data-login-url="{{ route('login') }}" data-guest="{{ auth()->check() ? '0' : '1' }}" @disabled(! $inStock)>{{ $inStock ? (auth()->check() ? 'Add To Cart' : 'Login to Add To Cart') : 'Out of stock' }}</button>
             <p class="mt-2.5 min-h-6 text-sm font-semibold text-[#b3261e]" id="cart-msg" role="alert"></p>
 
             <h2 class="mt-8 mb-3 text-lg font-extrabold">Product Details</h2>
@@ -85,6 +85,7 @@
             });
 
             cartBtn.addEventListener('click', function () {
+                if (cartBtn.dataset.guest === '1') { window.location.href = cartBtn.dataset.loginUrl; return; }
                 if (!selected) { msg.textContent = 'Pilih ukuran dulu.'; return; }
                 cartBtn.disabled = true;
                 msg.textContent = '';
