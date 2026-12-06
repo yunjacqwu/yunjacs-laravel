@@ -1,0 +1,15 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+
+    --color-accent: #097642;
+    --color-accent-dark: #054d2a;
+    --color-danger: #ef3636;
+    --color-ink: #1c1c1c;
+    --color-muted: #6b6b6b;
+    --color-line: #ececec;
+}
