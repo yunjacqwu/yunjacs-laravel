@@ -59,12 +59,12 @@
 
     <section class="mx-auto mt-9 grid max-w-[1170px] grid-cols-3 gap-9 pb-20 max-[1024px]:grid-cols-1 max-[600px]:px-5">
         @foreach ([
-            ['bg' => 'b7', 'title' => 'SEASONAL SALE', 'text' => 'Winter Collection -50% OFF'],
-            ['bg' => 'b4', 'title' => 'NEW FOOTWEAR COLLECTION', 'text' => 'Spring / Summer 2023'],
-            ['bg' => 'b18', 'title' => 'APPARELS', 'text' => 'New Trendy Prints'],
+            ['bg' => 'b7', 'title' => 'SEASONAL SALE', 'text' => 'Winter Collection -50% OFF', 'pad' => 'px-[42px]', 'size' => 'text-[32px]'],
+            ['bg' => 'b4', 'title' => 'NEW FOOTWEAR COLLECTION', 'text' => 'Spring / Summer 2023', 'pad' => 'px-5', 'size' => 'whitespace-nowrap text-[20px]'],
+            ['bg' => 'b18', 'title' => 'APPARELS', 'text' => 'New Trendy Prints', 'pad' => 'px-[30px]', 'size' => 'text-[32px]'],
         ] as $tile)
-            <a class="hover-card flex min-h-[215px] flex-col justify-start rounded-xl bg-cover bg-center px-10 pt-[79px] text-white no-underline" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url({{ asset('img/banner/'.$tile['bg'].'.jpg') }})" href="{{ route('shop') }}">
-                <h3 class="m-0 text-[28px] leading-10 font-extrabold text-white">{{ $tile['title'] }}</h3>
+            <a class="hover-card flex min-h-[215px] flex-col justify-start rounded-xl bg-cover bg-center {{ $tile['pad'] }} pt-[79px] text-white no-underline" style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url({{ asset('img/banner/'.$tile['bg'].'.jpg') }})" href="{{ route('shop') }}">
+                <h3 class="m-0 {{ $tile['size'] }} leading-10 font-extrabold text-white">{{ $tile['title'] }}</h3>
                 <p class="m-0 text-[17px] leading-5 text-[#ef3636]">{{ $tile['text'] }}</p>
             </a>
         @endforeach
