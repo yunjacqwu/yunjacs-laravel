@@ -24,6 +24,7 @@ Route::get('/shop', [ShopController::class, 'index'])->name('shop');
 Route::get('/product-detail', [ProductController::class, 'show'])->name('product.detail');
 
 Route::middleware('guest')->group(function () {
+    Route::get('/splash', [AuthController::class, 'splash'])->name('splash');
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');

@@ -54,7 +54,7 @@ Migrasi 002–005 di proyek lama belum diketahui statusnya di database. Cek dulu
 
 - **Dropdown Category** yang diambil dari tabel `categories`. Butuh model dan query.
 - **Menu mobile** (hamburger). Saat ini menu selalu tampil dan mungkin sempit di HP.
-- **Tinggi header** belum disamakan dengan Figma. Figma 87px, proyek lama 69px. Ini keputusan pemilik yang belum diambil.
+- **Tinggi header** sekarang mengikuti proyek lama (69px), atas permintaan pemilik untuk menyamakan dengan folder lama. Figma 87px tidak dipakai.
 - **Info kontak di footer** masih placeholder (`Jl. Contoh No. 123`) seperti versi lama.
 
 6. **About** (`/about`):
@@ -97,7 +97,7 @@ Migrasi 002–005 di proyek lama belum diketahui statusnya di database. Cek dulu
    - `App\Models\User`: `UPDATED_AT = null` karena tabel tidak punya `updated_at`. `phone` dan `role` masuk fillable.
    - `.env`: `SESSION_DRIVER` diubah dari `database` ke `file`. Tabel `sessions` belum ada, dan migrasi ke `toko_online` masih ditahan. Ini perubahan lokal di `.env` yang tidak di-commit.
    - Diverifikasi: halaman 200, login gagal menampilkan pesan, POST tanpa token ditolak 419, register dengan password tidak sama tidak menulis ke database, register sukses menulis satu baris, login sukses, tamu yang membuka `/login` saat sudah login diarahkan ke `/`, logout sukses. Akun uji dihapus lagi (jumlah user kembali 2).
-   - **Belum dibuat:** splash dan animasi berhasil login (`splash.php`, `css/login.css`), slideshow gambar login (hanya `login.png` yang dipakai), dan redirect admin ke panel lama. Admin sekarang mendarat di `/` seperti user biasa.
+   - Splash, slideshow login (`login.png` dan `login1–4.jpg`), fade-in/fade-out, dan state "Login berhasil" sudah dipindah. Register juga lewat splash. Admin masuk ke `/admin` tanpa animasi.
 
 11. **Keranjang** (`/cart`, `/cart/add`, `/cart/remove`, `/cart/update`), semua butuh login:
    - `CartController`: tambah ke keranjang memvalidasi ukuran (40–44), jumlah (min 1, maks stok), dan keberadaan produk. Nama, gambar, dan harga diambil dari database. Hapus dan ubah jumlah hanya menyentuh baris milik user yang login. Ubah jumlah dibatasi stok (minimal 1), seperti versi lama.
@@ -158,7 +158,7 @@ Migrasi 002–005 di proyek lama belum diketahui statusnya di database. Cek dulu
 
 ## Langkah berikutnya
 
-**Langkah berikutnya:** tes tulis di admin panel (tambah, ubah, hapus, upload), lalu keputusan terbuka di bawah. Langkah 13 dan 14 sudah dikerjakan.
+**Langkah berikutnya:** samakan UI sisi user dengan folder lama (header, footer, hover sudah dipindah; sisa: halaman per halaman dan mobile), lalu tes tulis di admin panel. Langkah 13 dan 14 sudah dikerjakan.
 
 **Urutan halaman sesudah About:** Contact → Shop → Detail produk → Cart → Checkout → Login/Register → Profile, Orders, Order details, Settings → Admin panel.
 
@@ -174,7 +174,7 @@ Halaman yang butuh login dikerjakan belakangan. Sistem login di proyek lama mema
 
 ## Keputusan yang masih terbuka
 
-1. Tinggi header: ikuti Figma (87px) atau proyek lama (69px).
+1. ~~Tinggi header: ikuti Figma (87px) atau proyek lama (69px).~~ Diputuskan: proyek lama (69px).
 2. Ekstensi PHP `intl` belum aktif di XAMPP. Laravel memakainya untuk beberapa fungsi format. Mengaktifkannya berarti mengubah `C:\xampp\php\php.ini` yang juga dipakai situs lama.
 3. Testimoni di About masih teks placeholder. Carousel di About belum dibuat.
 4. ~~Admin panel: tetap terpisah atau ikut dipindah.~~ Diputuskan: dipindah ke Laravel (lihat langkah 14).

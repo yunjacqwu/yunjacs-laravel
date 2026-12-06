@@ -5,7 +5,7 @@
 @section('content')
     <section class="flex h-[250px] flex-col items-center justify-center bg-cover bg-center px-5 text-center max-[600px]:h-[180px]" style="background-image: url({{ asset('img/b1.jpg') }})">
         <h2 class="m-0 mb-1.5 text-[56px] font-extrabold leading-[1.1] text-white max-[600px]:text-4xl">#KnowUs</h2>
-        <p class="m-0 text-lg font-bold text-white max-[600px]:text-sm">Experience the Difference of Our Trusted Brand</p>
+        <p class="m-0 text-lg leading-[1.22] font-bold text-white max-[600px]:text-sm">Experience the Difference of Our Trusted Brand</p>
     </section>
 
     <main class="mx-auto w-[min(1170px,100%-40px)] pt-28 pb-[166px]">
@@ -35,7 +35,7 @@
                 <h3 class="m-0 mb-4 whitespace-nowrap text-[44px] font-extrabold leading-[52px] text-ink max-[900px]:whitespace-normal max-[900px]:text-[30px] max-[900px]:leading-[38px]"><span class="text-[40px]" aria-hidden="true">📦</span> Fast &amp; Reliable Delivery</h3>
                 <p class="m-0 mb-4 text-[17px] leading-[21px] text-ink">What you see is what you get—authentic products, ready to ship, tracked to your door.</p>
                 <p class="m-0 mb-4 text-[17px] leading-[21px] text-ink">Fresh drops. Clean visuals. Easy checkouts.<br>No loud branding. No fake scarcity.<br>Just sneakers, delivered right.</p>
-                <a href="{{ url('/shop') }}" class="mt-[7px] inline-flex h-[50px] w-[137px] items-center justify-center rounded-lg bg-accent text-[17px] font-bold text-white no-underline transition-colors duration-300 hover:bg-accent-dark hover:text-white">Shop</a>
+                <a href="{{ url('/shop') }}" class="hover-btn mt-[7px] inline-flex h-[50px] w-[137px] items-center justify-center rounded-lg bg-accent text-[17px] font-bold text-white no-underline hover:bg-accent-dark hover:text-white">Shop</a>
             </div>
             <div class="relative h-[260px] w-[470px] flex-none overflow-hidden max-[900px]:aspect-[470/260] max-[900px]:h-auto max-[900px]:w-full">
                 <img class="absolute left-[-7px] top-[-99px] block h-auto w-[500px] max-w-none max-[900px]:left-0 max-[900px]:top-0 max-[900px]:w-full" src="{{ asset('img/ab%203.jpg') }}" alt="">

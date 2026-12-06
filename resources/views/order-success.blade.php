@@ -42,8 +42,8 @@
 
         {{-- The browser's print dialog can save the page as a PDF --}}
         <div class="mt-5 grid gap-4 print:hidden">
-            <button class="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-[10px] border border-accent bg-white text-sm font-semibold text-accent hover:-translate-y-0.5" type="button" onclick="window.print()"><i class="fa-solid fa-download" aria-hidden="true"></i> Get PDF Receipt</button>
-            <a class="inline-flex min-h-12 items-center justify-center rounded-[10px] bg-accent text-sm font-semibold text-white no-underline hover:-translate-y-0.5 hover:bg-accent-dark hover:text-white" href="{{ url('/') }}">Done</a>
+            <button class="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-[10px] border border-accent bg-white text-sm font-semibold text-accent hover:-translate-y-px" type="button" onclick="window.print()"><i class="fa-solid fa-download" aria-hidden="true"></i> Get PDF Receipt</button>
+            <a class="inline-flex min-h-12 items-center justify-center rounded-[10px] bg-accent text-sm font-semibold text-white no-underline hover:-translate-y-px hover:bg-[#075f34] hover:text-white" href="{{ url('/') }}">Done</a>
         </div>
     </main>
 @endsection

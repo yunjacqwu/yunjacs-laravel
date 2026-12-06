@@ -7,15 +7,28 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse as Redirect;
 
 class AuthController extends Controller
 {
-    public function showLogin(): View
+    // Splash first, as the old splash.php did. The flag is set by the splash and consumed by the login GET.
+    public function splash(Request $request): View
     {
-        return view('auth.login');
+        $request->session()->put('splash_ok', true);
+
+        return view('auth.splash', ['next' => $request->query('next') === 'register' ? route('register') : route('login')]);
     }
 
-    public function login(Request $request): RedirectResponse
+    public function showLogin(Request $request): View|RedirectResponse
+    {
+        if (! $this->splashSeen($request)) {
+            return redirect()->route('splash');
+        }
+
+        return view('auth.login', ['intro' => true]);
+    }
+
+    public function login(Request $request): View|RedirectResponse
     {
         $credentials = $request->validate([
             'email' => ['required', 'email'],
@@ -29,17 +42,31 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        // Admins land on the admin panel, as the old login sent them there
+        // Admins land on the admin panel without the arrive fade, as before.
+        // Everyone else shows the leaving fade on the login page, then arrives at the target with ?from=login.
         if ($request->user()->role === 'admin') {
-            return redirect()->intended(route('admin.dashboard'));
+            return view('auth.login-success', ['target' => redirect()->intended(route('admin.dashboard'))->getTargetUrl()]);
         }
 
-        return redirect()->intended('/');
+        $target = redirect()->intended('/')->getTargetUrl();
+        $target .= (str_contains($target, '?') ? '&' : '?') . 'from=login';
+
+        return view('auth.login-success', ['target' => $target]);
     }
 
-    public function showRegister(): View
+    public function showRegister(Request $request): View|RedirectResponse
     {
-        return view('auth.register');
+        if (! $this->splashSeen($request)) {
+            return redirect()->route('splash', ['next' => 'register']);
+        }
+
+        return view('auth.register', ['intro' => true]);
+    }
+
+    // A validation error sends the form back with old input; that is not a fresh visit, so no splash
+    private function splashSeen(Request $request): bool
+    {
+        return $request->session()->pull('splash_ok', false) || $request->session()->hasOldInput();
     }
 
     public function register(Request $request): RedirectResponse

@@ -29,7 +29,7 @@
 
         @if ($items->isEmpty())
             <p class="py-20 text-center text-muted">Anda belum memasukkan produk ke dalam keranjang.</p>
-            <p class="mt-4"><a class="inline-flex h-[54px] w-[226px] items-center justify-center rounded-lg bg-accent text-lg font-bold text-white hover:bg-accent-dark hover:text-white" href="{{ url('/shop') }}">Return to Shop</a></p>
+            <p class="mt-4"><a class="hover-btn inline-flex h-[54px] w-[226px] items-center justify-center rounded-lg bg-accent text-lg font-bold text-white hover:bg-[#075f34] hover:text-white" href="{{ url('/shop') }}">Return to Shop</a></p>
         @else
             <div class="mt-7 overflow-x-auto">
                 <table class="w-full border-collapse text-center">
@@ -129,7 +129,7 @@
                             </tr>
                         </tbody>
                     </table>
-                    <button class="mt-4 h-[54px] w-full rounded-lg bg-accent text-lg font-bold text-white transition-colors duration-300 hover:bg-accent-dark disabled:cursor-wait disabled:bg-[#9e9e9e]" type="submit" id="place-order">Place Order</button>
+                    <button class="hover-btn mt-4 h-[54px] w-full rounded-lg bg-accent text-lg font-bold text-white disabled:cursor-wait disabled:bg-[#9e9e9e]" type="submit" id="place-order">Place Order</button>
                 </div>
             </form>
         @endif

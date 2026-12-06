@@ -5,10 +5,10 @@
 @section('content')
     <section class="flex h-[250px] flex-col items-center justify-center bg-cover bg-center px-5 text-center max-[600px]:h-[180px]" style="background-image: url({{ asset('img/b1.jpg') }})">
         <h2 class="m-0 mb-1.5 text-[56px] font-extrabold leading-[1.1] text-white max-[600px]:text-4xl">#BuyItAtHome</h2>
-        <p class="m-0 text-lg font-bold text-white max-[600px]:text-sm">Save more with coupons &amp; up to 40% off!</p>
+        <p class="m-0 text-lg leading-[1.22] font-bold text-white max-[600px]:text-sm">Save more with coupons &amp; up to 40% off!</p>
     </section>
 
-    <main class="mx-auto w-[min(1180px,100%-40px)] pt-14 pb-28 max-[600px]:pt-8">
+    <main class="px-[8%] pt-14 pb-28 max-[600px]:px-5 max-[600px]:pt-8">
         @if ($products->isEmpty())
             <p class="py-20 text-center text-muted">Belum ada produk.</p>
         @else

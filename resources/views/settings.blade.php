@@ -7,7 +7,7 @@
 
     @php($input = 'h-12 w-full rounded-md border border-[#d6d6d6] bg-white px-4 text-[15px] text-[#555] placeholder:text-[#9a9a9a] focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/25')
     @php($label = 'mb-2 block text-sm')
-    @php($pill = 'inline-flex min-h-[45px] items-center rounded-full bg-accent px-7 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#075f34]')
+    @php($pill = 'inline-flex min-h-[45px] items-center rounded-full bg-accent px-7 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-px hover:bg-[#075f34]')
     @php($card = 'min-w-0 scroll-mt-6 rounded-lg border border-line bg-white')
     @php($title = 'm-0 border-b border-line px-6 pt-[18px] pb-[18px] text-[19.5px] font-medium leading-[27px]')
     @php($account = $values['account'])
@@ -52,7 +52,7 @@
                                 <img class="hidden h-56 w-56 rounded-full object-cover max-[700px]:h-40 max-[700px]:w-40" id="avatar-preview" src="" alt="Foto profil">
                             @endif
                             <input class="peer sr-only" id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/webp">
-                            <label class="inline-flex min-h-[47px] cursor-pointer items-center rounded-full border border-accent bg-white px-7 text-sm font-bold text-accent transition-all duration-300 hover:-translate-y-0.5 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" for="avatar">Chose Image</label>
+                            <label class="inline-flex min-h-[47px] cursor-pointer items-center rounded-full border border-accent bg-white px-7 text-sm font-bold text-accent transition-all duration-300 hover:-translate-y-px peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent" for="avatar">Chose Image</label>
                             <p class="m-0 max-w-[260px] text-xs text-muted" id="avatar-hint">JPG, PNG, atau WebP, maksimal 2 MB. Klik Save Changes untuk menyimpan.</p>
                         </div>
                     </div>

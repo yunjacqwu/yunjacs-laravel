@@ -13,3 +13,738 @@
     --color-muted: #6b6b6b;
     --color-line: #ececec;
 }
+
+/* Storefront header, nav and mobile menu (from ustyle-page.css) */
+.site-header {
+    position: sticky;
+    line-height: normal;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 80px; /* old header.php set 12px top and bottom inline, which also beats the media rules */
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
+.site-logo {
+    display: inline-block; /* preflight makes img block; the old inline image left room for its descender */
+    width: 120px;
+    height: auto;
+    vertical-align: baseline;
+    padding-left: 20px;
+}
+
+#navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#navbar li {
+    position: relative;
+    padding: 0 20px;
+    list-style: none;
+}
+
+#navbar li a {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    text-decoration: none;
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#navbar li a:hover,
+#navbar li a.active {
+    color: #097642;
+}
+
+#navbar li a.active::after,
+#navbar li a:hover::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 35%;
+    width: 30%;
+    height: 2px;
+    background: #097642;
+}
+
+#navbar li i {
+    font-size: 18px;
+    padding-bottom: 5px;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1;
+    min-width: 160px;
+    margin-top: 10px;
+    background: #f9f9f9;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+#navbar .dropdown-content a {
+    display: block;
+    padding: 12px 16px;
+    white-space: nowrap;
+}
+
+#navbar .dropdown-content a:hover {
+    background: #ddd;
+}
+
+#mobile,
+#close {
+    display: none;
+}
+
+@media (max-width: 799px) {
+    #navbar {
+        position: fixed;
+        top: 0;
+        right: -300px;
+        z-index: 1000;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        width: 300px;
+        height: 100vh;
+        padding: 80px 0 0 10px;
+        background-color: #e3e6f3;
+        box-shadow: 0 40px 60px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    #navbar.active {
+        right: 0;
+    }
+
+    #navbar li {
+        margin-bottom: 25px;
+        padding-top: 4px;
+    }
+
+    #mobile {
+        display: flex;
+        align-items: center;
+    }
+
+    #mobile i {
+        padding-left: 20px;
+        font-size: 24px;
+        color: #1a1a1a;
+    }
+
+    #close {
+        position: absolute;
+        top: 30px;
+        left: 30px;
+        display: initial;
+        font-size: 24px;
+        color: #222;
+    }
+
+    #lg-bag {
+        display: none;
+    }
+
+    .site-header {
+        padding-right: 40px;
+        padding-left: 40px;
+    }
+}
+
+@media (max-width: 477px) {
+    .site-header {
+        padding-right: 30px;
+        padding-left: 30px;
+    }
+}
+
+/* Storefront footer (from ustyle-page.css) */
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 40px 80px;
+    background: #fff;
+}
+
+.site-footer .col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.site-footer .logo {
+    width: 150px;
+    height: auto;
+    margin-bottom: 30px;
+}
+
+.site-footer h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #222;
+    padding-bottom: 20px;
+}
+
+.site-footer p {
+    margin: 0 0 8px 0;
+    font-size: 13px;
+    color: #465b52;
+}
+
+.site-footer a {
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #222;
+    text-decoration: none;
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.site-footer .follow {
+    margin-top: 20px;
+}
+
+.site-footer .follow i {
+    padding-right: 4px;
+    color: #465b52;
+    cursor: pointer;
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.site-footer .follow i:hover,
+.site-footer a:hover {
+    color: #097642;
+}
+
+/* Tailwind preflight makes img block; the old page left them inline so the two store badges sit side by side */
+.site-footer img {
+    display: inline-block;
+}
+
+.site-footer .install .row img {
+    border: 1px solid #097642;
+    border-radius: 6px;
+}
+
+.site-footer .install img {
+    margin: 10px 0 15px 0;
+}
+
+.site-footer .copyright {
+    width: 100%;
+    text-align: center;
+}
+
+/* Hover system: one timing, three behaviours (from ustyle-page.css) */
+:root {
+    --hover-time: 0.3s;
+    --hover-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --hover-shadow-card: 0 6px 14px rgba(0, 0, 0, 0.12); /* old: 0 12px 24px 0.18 */
+    --hover-shadow-button: 0 4px 10px rgba(0, 0, 0, 0.12); /* old: 0 8px 16px 0.18 */
+    --hover-lift: -1px; /* old: -2px */
+    --hover-zoom: 1.015; /* old: 1.03 */
+}
+
+.hover-card {
+    position: relative;
+    transition: transform var(--hover-time) var(--hover-ease), box-shadow var(--hover-time) var(--hover-ease);
+}
+
+.hover-card:hover {
+    z-index: 1;
+    transform: scale(var(--hover-zoom));
+    box-shadow: var(--hover-shadow-card);
+}
+
+.hover-btn {
+    transition: transform var(--hover-time) var(--hover-ease), box-shadow var(--hover-time) var(--hover-ease),
+        background-color var(--hover-time) var(--hover-ease), color var(--hover-time) var(--hover-ease);
+}
+
+.hover-btn:not(:disabled):hover {
+    transform: translateY(var(--hover-lift));
+    box-shadow: var(--hover-shadow-button);
+}
+
+/* Page fades: login fades in after the splash, out after a successful login (from login.css) */
+body.intro {
+    animation: page-fade-in 0.6s ease both;
+}
+
+body.leaving {
+    animation: page-fade-out 0.6s ease 1.8s both;
+}
+
+@keyframes page-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes page-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+/* Home fades in after a successful login (only when arriving with ?from=login) */
+body.arrive {
+    animation: arrive-fade-in 0.6s ease both;
+}
+
+@keyframes arrive-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Hidden until the page has loaded, so nothing pops in during the fade */
+html.arrive-hidden body {
+    opacity: 0;
+}
+
+/* Login and register (from css/login.css). The page is #ececec with a 900x550 card. */
+.login-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 0 20px;
+    background: #ececec;
+}
+
+.login-row {
+    display: flex;
+    width: 900px;
+    height: 550px;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 5px 5px 10px 1px rgba(0, 0, 0, 0.2);
+}
+
+.login-side {
+    position: relative;
+    width: 50%;
+    overflow: hidden;
+    border-radius: 10px 0 0 10px;
+}
+
+/* Each slide holds for 4s with 1s crossfades; --i staggers them over a 20s loop */
+.login-slide {
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 0;
+    animation: slide-cycle 20s linear infinite both;
+    animation-delay: calc(var(--i) * 4s);
+}
+
+@keyframes slide-cycle {
+    0% { opacity: 0; }
+    5% { opacity: 1; }
+    20% { opacity: 1; }
+    25%, 100% { opacity: 0; }
+}
+
+.login-right {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-box {
+    width: 330px;
+}
+
+.login-title {
+    margin-bottom: 45px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1c1c1c;
+    text-align: center;
+}
+
+.login-field {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0 10px;
+}
+
+.login-input {
+    width: 100%;
+    height: 45px;
+    margin-bottom: 20px;
+    border: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+    background: transparent;
+    color: #40414a;
+    outline: none;
+}
+
+.login-field label {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    pointer-events: none;
+    transition: 0.5s;
+}
+
+.login-input:focus ~ label,
+.login-input:valid ~ label {
+    top: -10px;
+    font-size: 13px;
+    color: #097642;
+}
+
+.login-input:focus,
+.login-input:valid {
+    border-bottom: 1px solid #097642;
+}
+
+.login-submit {
+    height: 45px;
+    border: none;
+    border-radius: 5px;
+    background: #ececec;
+    color: #1c1c1c;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.login-submit:hover {
+    background: #097642;
+    color: #fff;
+}
+
+.login-submit:focus-visible {
+    outline: 2px solid #097642;
+    outline-offset: 2px;
+}
+
+/* Login after submit: spinner first (0-0.8s), then the button turns green with the check */
+.login-submit.is-success {
+    display: grid;
+    place-items: center;
+    cursor: default;
+    animation: btn-to-success 0.3s ease 0.8s both;
+}
+
+.login-submit.is-success > span {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.login-submit.is-success .login-loading {
+    animation: btn-fade-out 0.3s ease 0.8s both;
+}
+
+.login-submit.is-success .login-done {
+    animation: btn-fade-in 0.3s ease 0.9s both;
+}
+
+.login-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #bdbdbd;
+    border-top-color: #333;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes btn-to-success {
+    from { background: #ececec; color: #333; }
+    to { background: #097642; color: #fff; }
+}
+
+@keyframes btn-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes btn-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.login-signin {
+    margin-top: 25px;
+    font-size: small;
+    color: #6b6b6b;
+    text-align: center;
+}
+
+.login-signin a {
+    font-weight: 700;
+    color: #000;
+    text-decoration: none;
+}
+
+.login-signin a:hover {
+    color: #097642;
+    text-decoration: underline;
+}
+
+/* Narrow screens: a 220px banner on top, the form below (login.css) */
+@media (max-width: 768px) {
+    .login-row {
+        flex-direction: column;
+        width: 100%;
+        max-width: 420px;
+        height: auto;
+    }
+
+    .login-side {
+        flex: none;
+        width: 100%;
+        height: 220px;
+        border-radius: 10px 10px 0 0;
+    }
+
+    .login-slide {
+        background-position: center 30%;
+    }
+
+    .login-right {
+        width: 100%;
+        padding: 36px 0 40px;
+    }
+}
+
+/* Cart page (from css/cart.css) */
+.cart-wrap {
+    padding: 24px 8% 110px; /* space between the totals and the footer in the old page */
+}
+
+/* Green buttons: Return to Shop, Apply, Proceed To Checkout. The lift on hover comes from .hover-btn */
+.cart-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 28px;
+    border: none;
+    border-radius: 10px;
+    background: #097642;
+    color: #fff;
+    font: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.cart-btn:not(:disabled):hover {
+    background: #075f34;
+    color: #fff;
+}
+
+.cart-btn:disabled {
+    background: #9e9e9e;
+    cursor: not-allowed;
+}
+
+.cart-table {
+    width: 100%;
+    margin-top: 24px;
+    line-height: normal;
+    border-collapse: collapse;
+    border-top: 2px solid #c4c4c4;
+    border-bottom: 2px solid #c4c4c4;
+}
+
+.cart-table th {
+    padding: 18px 8px;
+    border-bottom: 2px solid #c4c4c4;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.cart-table td {
+    padding: 18px 8px;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.cart-table td.cart-product {
+    font-size: 16px;
+}
+
+.cart-table img {
+    display: block;
+    width: 110px;
+    height: auto;
+    margin: 0 auto;
+}
+
+.cart-table td.cart-empty {
+    padding: 18px 8px; /* the old .cart-table td rule (18px) won over .cart-empty, so the row stayed this height */
+    color: #6b6b6b;
+}
+
+.cart-remove {
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    color: #000;
+    font-size: 22px;
+    cursor: pointer;
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cart-remove:hover {
+    color: #b3261e;
+}
+
+/* Quantity control: gray pill with - 1 + */
+.cart-qty {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 8px;
+    background: #d9d9d9;
+}
+
+.cart-qty-btn {
+    width: 40px;
+    min-height: 44px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #000;
+    font: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cart-qty-btn:hover:not(:disabled) {
+    background: #bdbdbd;
+}
+
+.cart-qty-btn:disabled {
+    color: #8a8a8a;
+    cursor: not-allowed;
+}
+
+.cart-qty output {
+    min-width: 32px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.cart-msg {
+    min-height: 24px;
+    margin: 10px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #b3261e;
+}
+
+/* Voucher on the left, totals on the right */
+.cart-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+    padding-top: 48px;
+}
+
+.cart-voucher h3,
+.cart-totals h3 {
+    margin: 0 0 16px;
+    line-height: normal;
+    font-size: 24px;
+    font-weight: 800;
+    color: #000;
+}
+
+.voucher-row {
+    display: flex;
+    gap: 12px;
+}
+
+.voucher-row input {
+    flex: 1;
+    min-width: 0;
+    min-height: 52px;
+    padding: 0 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    font: inherit;
+    font-size: 18px;
+    outline: none;
+}
+
+.voucher-msg {
+    min-height: 24px;
+    margin: 10px 0 0;
+    font-size: 14px;
+    color: #6b6b6b;
+}
+
+.cart-totals {
+    padding: 24px;
+    line-height: normal;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.cart-totals table {
+    width: 100%;
+    border: 1px solid #ececec;
+    border-collapse: collapse;
+    border-radius: 8px;
+}
+
+.cart-totals th,
+.cart-totals td {
+    padding: 14px 20px;
+    border: 1px solid #ececec;
+    font-size: 18px;
+    font-weight: 400;
+    text-align: left;
+}
+
+.cart-totals tr.total th,
+.cart-totals tr.total td {
+    font-weight: 800;
+}
+
+.cart-totals .cart-btn {
+    margin-top: 16px;
+}

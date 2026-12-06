@@ -1,16 +1,32 @@
-<header class="flex items-center justify-between px-5 py-3">
+<header class="site-header">
     <a href="{{ url('/') }}">
-        <img src="{{ asset('img/shoe-logo.svg') }}" alt="SHOE" class="w-[120px] h-auto">
+        <img class="site-logo" src="{{ asset('img/shoe-logo.svg') }}" alt="SHOE">
     </a>
 
-    <nav>
-        <ul class="flex items-center gap-8 text-[15px] font-medium">
-            <li><a href="{{ url('/') }}" class="hover:text-accent">Home</a></li>
-            <li><a href="{{ url('/shop') }}" class="hover:text-accent">Shop</a></li>
-            <li><a href="{{ url('/about') }}" class="hover:text-accent">About</a></li>
-            <li><a href="{{ url('/contact') }}" class="hover:text-accent">Contact</a></li>
-            <li><a href="{{ url('/cart') }}" aria-label="Cart" class="text-lg hover:text-accent"><i class="fa-solid fa-bag-shopping"></i></a></li>
-            <li><a href="{{ url('/profile') }}" aria-label="Profile" class="text-xl hover:text-accent"><i class="bi bi-person-circle"></i></a></li>
+    <div>
+        <ul id="navbar">
+            <li><a class="{{ request()->is('/') ? 'active' : '' }}" href="{{ url('/') }}">Home</a></li>
+            <li><a class="{{ request()->is('shop') ? 'active' : '' }}" href="{{ url('/shop') }}">Shop</a></li>
+            <li class="dropdown">
+                <a href="#" id="categoryBtn">Category</a>
+                <div class="dropdown-content" id="categoryDropdown">
+                    @forelse ($categories as $name)
+                        <a href="#">{{ $name }}</a>
+                    @empty
+                        <a href="#">No Categories Found!</a>
+                    @endforelse
+                </div>
+            </li>
+            <li><a class="{{ request()->is('about') ? 'active' : '' }}" href="{{ url('/about') }}">About</a></li>
+            <li><a class="{{ request()->is('contact') ? 'active' : '' }}" href="{{ url('/contact') }}">Contact</a></li>
+            <li id="lg-bag"><a class="{{ request()->is('cart') ? 'active' : '' }}" href="{{ url('/cart') }}" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i></a></li>
+            <li id="profile-link"><a class="{{ request()->is('profile') ? 'active' : '' }}" href="{{ url('/profile') }}" aria-label="Profile"><i class="bi bi-person-circle"></i></a></li>
+            <a href="#" id="close" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></a>
         </ul>
-    </nav>
+    </div>
+
+    <div id="mobile">
+        <a href="{{ url('/cart') }}" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i></a>
+        <i id="bar" class="fa-solid fa-bars" role="button" aria-label="Open menu"></i>
+    </div>
 </header>

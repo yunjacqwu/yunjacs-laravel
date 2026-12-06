@@ -18,7 +18,7 @@
                 @php($number = 'inline-flex h-9 w-9 items-center justify-center rounded-full text-sm text-muted no-underline hover:text-accent')
                 <nav class="flex items-center justify-center pt-[25px] pb-[31px]" aria-label="Pages">
                     @if ($page > 1)
-                        <a class="{{ $arrow }}" href="{{ route('orders', ['page' => $page - 1]) }}" aria-label="Previous page"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></a>
+                        <a class="{{ $arrow }} transition-colors duration-300 hover:border-accent hover:text-accent" href="{{ route('orders', ['page' => $page - 1]) }}" aria-label="Previous page"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></a>
                     @else
                         <span class="{{ $arrow }} bg-[#f1f1f1] text-[#b5b5b5]" aria-hidden="true"><i class="fa-solid fa-chevron-left"></i></span>
                     @endif
@@ -32,7 +32,7 @@
                     @endfor
 
                     @if ($page < $pages)
-                        <a class="{{ $arrow }}" href="{{ route('orders', ['page' => $page + 1]) }}" aria-label="Next page"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
+                        <a class="{{ $arrow }} transition-colors duration-300 hover:border-accent hover:text-accent" href="{{ route('orders', ['page' => $page + 1]) }}" aria-label="Next page"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
                     @else
                         <span class="{{ $arrow }} bg-[#f1f1f1] text-[#b5b5b5]" aria-hidden="true"><i class="fa-solid fa-chevron-right"></i></span>
                     @endif

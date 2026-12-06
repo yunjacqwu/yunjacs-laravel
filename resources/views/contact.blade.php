@@ -5,7 +5,7 @@
 @section('content')
     <section class="flex h-[250px] flex-col items-center justify-center bg-cover bg-center px-5 text-center max-[600px]:h-[180px]" style="background-image: url({{ asset('img/b1.jpg') }})">
         <h2 class="m-0 mb-1.5 text-[56px] font-extrabold leading-[1.1] text-white max-[600px]:text-4xl">#let’s_talk</h2>
-        <p class="m-0 text-lg font-bold text-white max-[600px]:text-sm">LEAVE A MESSAGE. We love to hear from you!</p>
+        <p class="m-0 text-lg leading-[1.22] font-bold text-white max-[600px]:text-sm">LEAVE A MESSAGE. We love to hear from you!</p>
     </section>
 
     <main class="mx-auto w-[min(1170px,100%-40px)] pt-[78px] pb-20 max-[900px]:pt-[70px]">
@@ -25,9 +25,9 @@
                 <div class="h-[54px] border-b border-[#dcdcdc]"><input class="block h-[53px] w-full border-0 bg-transparent px-[35px] font-sans text-[17px] text-ink outline-none" type="email" placeholder="E-mail" aria-label="E-mail"></div>
                 <div class="h-[54px] border-b border-[#dcdcdc]"><input class="block h-[53px] w-full border-0 bg-transparent px-[35px] font-sans text-[17px] text-ink outline-none" type="text" placeholder="Subject" aria-label="Subject"></div>
 
-                <div class="relative mt-[19px] -ml-[9px] box-border h-[213px] w-[1076px] max-w-full rounded-lg bg-white shadow-[0_0_10px_rgba(0,0,0,0.12)]">
+                <div class="relative mt-[19px] -ml-[9px] box-border h-[213px] w-[1076px] max-w-[calc(100%+9px)] rounded-lg bg-white shadow-[0_0_10px_rgba(0,0,0,0.12)]">
                     <textarea class="block box-border h-full w-full resize-none rounded-lg border-0 bg-transparent px-[43px] py-5 font-sans text-[17px] text-ink outline-none" placeholder="Your Message" aria-label="Your Message"></textarea>
-                    <button class="absolute bottom-3.5 right-4 h-[50px] w-[137px] cursor-pointer rounded-md border-0 bg-accent font-sans text-[17px] font-bold text-white transition-colors duration-300 hover:bg-accent-dark max-[900px]:right-3" type="submit">Submit</button>
+                    <button class="hover-btn absolute bottom-3.5 right-4 h-[50px] w-[137px] cursor-pointer rounded-md border-0 bg-accent font-sans text-[17px] font-bold text-white hover:bg-accent-dark max-[900px]:right-3" type="submit">Submit</button>
                 </div>
             </form>
         </section>
