@@ -11,8 +11,8 @@
     <main class="grid grid-cols-[312px_minmax(0,1fr)] items-start gap-6 px-[4.1667%] pt-12 pb-16 max-[1000px]:grid-cols-1 max-[1000px]:px-5 max-[1000px]:pt-8">
         @include('partials.account-nav', ['active' => 'profile'])
 
-        <div class="grid min-w-0 gap-5">
-            <div class="grid grid-cols-[536fr_422fr] items-stretch gap-[25px] max-[700px]:grid-cols-1">
+        <div class="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5">
+            <div class="grid grid-cols-[536fr_422fr] items-stretch gap-[25px] max-[700px]:grid-cols-[minmax(0,1fr)]">
                 <section class="flex min-h-[278px] flex-col items-center rounded-lg border border-line bg-white px-6 pt-[31px] pb-8 text-center" aria-label="Profile">
                     @if (filled($user->avatar))
                         <img class="h-[120px] w-[120px] rounded-full object-cover" src="{{ asset('uploads/avatars/'.$user->avatar) }}" alt="">

@@ -3,8 +3,8 @@
 @section('title', 'Checkout')
 
 @section('bar')
-    <a class="inline-flex min-h-11 items-center gap-3 text-[22px] font-bold text-ink no-underline hover:text-accent" href="{{ route('cart') }}"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Back to Cart</a>
-    <a href="{{ url('/') }}" aria-label="SHOE, ke beranda"><img class="block h-auto w-[150px]" src="{{ asset('img/shoe-logo.svg') }}" alt="SHOE" width="150" height="61"></a>
+    <a class="inline-flex min-h-11 items-center gap-3 text-[22px] font-bold max-[700px]:text-lg text-ink no-underline hover:text-accent" href="{{ route('cart') }}"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Back to Cart</a>
+    <a href="{{ url('/') }}" aria-label="SHOE, ke beranda"><img class="block h-auto w-[150px] max-[700px]:w-25" src="{{ asset('img/shoe-logo.svg') }}" alt="SHOE" width="150" height="61"></a>
 @endsection
 
 @section('footer')
@@ -13,7 +13,7 @@
 
 @section('content')
     <main class="mx-auto w-[min(1180px,100%-40px)] pb-28">
-        <h1 class="mt-10 mb-2 text-[40px] font-extrabold">Cart Summary</h1>
+        <h1 class="mt-10 mb-2 text-[40px] font-extrabold max-[700px]:text-[30px]">Cart Summary</h1>
 
         {{-- Outside the form, so it also shows when the cart is empty --}}
         @if ($errors->any())
@@ -32,24 +32,24 @@
             <p class="mt-4"><a class="hover-btn inline-flex h-[54px] w-[226px] items-center justify-center rounded-lg bg-accent text-lg font-bold text-white hover:bg-[#075f34] hover:text-white" href="{{ url('/shop') }}">Return to Shop</a></p>
         @else
             <div class="mt-7 overflow-x-auto">
-                <table class="w-full border-collapse text-center">
+                <table class="cart-table">
                     <thead>
-                        <tr class="border-y border-[#cfcfcf]">
-                            <th class="py-4 text-lg font-bold" scope="col">Image</th>
-                            <th class="py-4 text-lg font-bold" scope="col">Product</th>
-                            <th class="py-4 text-lg font-bold" scope="col">Price</th>
-                            <th class="py-4 text-lg font-bold" scope="col">Quantity</th>
-                            <th class="py-4 text-lg font-bold" scope="col">Subtotal</th>
+                        <tr>
+                            <th scope="col">Image</th>
+                            <th scope="col">Product</th>
+                            <th scope="col">Price</th>
+                            <th scope="col">Quantity</th>
+                            <th scope="col">Subtotal</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach ($items as $item)
-                            <tr class="h-[90px]">
-                                <td class="px-2"><img class="mx-auto h-14 w-28 object-contain" src="{{ asset('uploads/product/' . $item->image) }}" alt="{{ $item->product_name }}"></td>
-                                <td class="px-2 text-[17px] font-bold">{{ $item->product_name }}({{ $item->product_size }})</td>
-                                <td class="px-2 font-bold">Rp{{ number_format($item->price, 0, ',', '.') }}</td>
-                                <td class="px-2">{{ $item->quantity }}</td>
-                                <td class="px-2 font-bold">Rp{{ number_format($item->subtotal, 0, ',', '.') }}</td>
+                            <tr>
+                                <td class="cart-image"><img src="{{ asset('uploads/product/' . $item->image) }}" alt="{{ $item->product_name }}"></td>
+                                <td class="cart-product" data-label="Product">{{ $item->product_name }}({{ $item->product_size }})</td>
+                                <td data-label="Price">Rp{{ number_format($item->price, 0, ',', '.') }}</td>
+                                <td data-label="Quantity">{{ $item->quantity }}</td>
+                                <td data-label="Subtotal">Rp{{ number_format($item->subtotal, 0, ',', '.') }}</td>
                             </tr>
                         @endforeach
                     </tbody>

@@ -10,7 +10,7 @@
 </head>
 <body class="font-sans text-ink bg-white">
     @hasSection('bar')
-        <header class="flex items-center justify-between px-[8%] py-6 shadow-[0_4px_12px_rgba(0,0,0,0.12)] max-[600px]:px-5 max-[600px]:py-4">
+        <header class="flex items-center justify-between px-[8%] py-6 shadow-[0_4px_12px_rgba(0,0,0,0.12)] max-[700px]:px-5 max-[700px]:py-4">
             @yield('bar')
         </header>
     @endif

@@ -748,3 +748,61 @@ html.arrive-hidden body {
 .cart-totals .cart-btn {
     margin-top: 16px;
 }
+
+@media (max-width: 900px) {
+    .cart-bottom {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+}
+
+/* Phone: each cart row becomes a stacked card with labels (old cart.css, same breakpoint) */
+@media (max-width: 700px) {
+    .cart-wrap {
+        padding: 16px 20px 0;
+    }
+
+    .cart-table thead {
+        position: absolute;
+        left: -9999px;
+    }
+
+    .cart-table,
+    .cart-table tbody,
+    .cart-table tr,
+    .cart-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .cart-table tr {
+        padding: 16px 0;
+        border-bottom: 1px solid #ececec;
+        text-align: left;
+    }
+
+    .cart-table td {
+        padding: 6px 0;
+        font-size: 16px;
+        text-align: left;
+    }
+
+    .cart-table td[data-label]::before {
+        content: attr(data-label) ": ";
+        font-weight: 400;
+        color: #6b6b6b;
+    }
+
+    .cart-table img {
+        margin: 0;
+        width: 120px;
+    }
+
+    .cart-table td.cart-empty {
+        display: block;
+    }
+
+    .voucher-row {
+        flex-direction: column;
+    }
+}

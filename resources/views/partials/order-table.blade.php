@@ -1,13 +1,13 @@
 {{-- Order list rows (one per checkout). Needs $orders. --}}
-<div class="overflow-x-auto">
-    <table class="w-full border-collapse text-sm">
+<div class="relative overflow-x-auto">
+    <table class="w-full table-fixed border-collapse text-sm">
         <thead>
             <tr class="bg-[#f1f1f1] text-left text-[11px] font-medium uppercase tracking-[0.04em] text-muted">
-                <th class="px-6 py-[11px] font-medium" scope="col">Order ID</th>
-                <th class="px-6 py-[11px] font-medium" scope="col">Date</th>
-                <th class="px-6 py-[11px] font-medium" scope="col">Total</th>
+                <th class="w-[18%] px-6 py-[11px] font-medium" scope="col">Order ID</th>
+                <th class="w-[23%] px-6 py-[11px] font-medium" scope="col">Date</th>
+                <th class="w-[27%] px-6 py-[11px] font-medium" scope="col">Total</th>
                 <th class="px-6 py-[11px] font-medium" scope="col">Status</th>
-                <th class="px-6 py-[11px] font-medium" scope="col"><span class="sr-only">Actions</span></th>
+                <th class="w-[14%] px-6 py-[11px] font-medium" scope="col"><span class="sr-only">Actions</span></th>
             </tr>
         </thead>
         <tbody>

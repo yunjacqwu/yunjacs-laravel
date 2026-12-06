@@ -28,20 +28,20 @@
                         @php($qty = (int) $item->quantity)
                         @php($max = max(1, (int) ($item->stock ?? $qty)))
                         <tr>
-                            <td>
+                            <td class="cart-remove-cell">
                                 <button type="button" class="cart-remove" data-remove="{{ $item->id }}" aria-label="Hapus {{ $item->product_name }} dari keranjang"><i class="fa-regular fa-circle-xmark" aria-hidden="true"></i></button>
                             </td>
                             <td class="cart-image"><img src="{{ asset('uploads/product/' . $item->image) }}" alt="{{ $item->product_name }}"></td>
-                            <td class="cart-product">{{ $item->product_name }}({{ $item->product_size }})</td>
-                            <td>Rp{{ number_format($item->price, 0, ',', '.') }}</td>
-                            <td>
+                            <td class="cart-product" data-label="Product">{{ $item->product_name }}({{ $item->product_size }})</td>
+                            <td data-label="Price">Rp{{ number_format($item->price, 0, ',', '.') }}</td>
+                            <td data-label="Quantity">
                                 <div class="cart-qty" role="group" aria-label="Jumlah {{ $item->product_name }}">
                                     <button type="button" class="cart-qty-btn" data-cart-id="{{ $item->id }}" data-quantity="{{ $qty - 1 }}" aria-label="Kurangi jumlah" @disabled($qty <= 1)>&minus;</button>
                                     <output>{{ $qty }}</output>
                                     <button type="button" class="cart-qty-btn" data-cart-id="{{ $item->id }}" data-quantity="{{ $qty + 1 }}" aria-label="Tambah jumlah" @disabled($qty >= $max)>+</button>
                                 </div>
                             </td>
-                            <td>Rp{{ number_format($item->subtotal, 0, ',', '.') }}</td>
+                            <td data-label="Subtotal">Rp{{ number_format($item->subtotal, 0, ',', '.') }}</td>
                         </tr>
                     @empty
                         <tr>
