@@ -19,6 +19,12 @@
             </li>
             <li><a class="{{ request()->is('about') ? 'active' : '' }}" href="{{ url('/about') }}">About</a></li>
             <li><a class="{{ request()->is('contact') ? 'active' : '' }}" href="{{ url('/contact') }}">Contact</a></li>
+            <li class="search-item">
+                <form class="search-form" action="{{ url('/shop') }}" method="GET" role="search">
+                    <input type="search" name="q" value="{{ request('q') }}" placeholder="Search sneakers" aria-label="Search products" maxlength="100">
+                    <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </form>
+            </li>
             @auth
                 <li id="lg-bag"><a class="{{ request()->is('cart') ? 'active' : '' }}" href="{{ url('/cart') }}" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i></a></li>
             @endauth

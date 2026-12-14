@@ -45,7 +45,7 @@
 
 #navbar li {
     position: relative;
-    padding: 0 20px;
+    padding: 0 14px; /* 20px before the search box; narrower so the full menu fits from 1280px */
     list-style: none;
 }
 
@@ -118,6 +118,68 @@
     border-color: #075f34;
 }
 
+/* Header search box: pill input with a magnifier button */
+#navbar li.search-item {
+    padding: 0 0 0 10px;
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    width: 220px;
+    height: 40px;
+    border: 1px solid #d6d6d6;
+    border-radius: 10px;
+    background: #fff;
+    overflow: hidden;
+    transition: border-color var(--hover-time) var(--hover-ease), box-shadow var(--hover-time) var(--hover-ease);
+}
+
+.search-form:focus-within {
+    border-color: #097642;
+    box-shadow: 0 0 0 3px rgba(9, 118, 66, 0.15);
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 12px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: #1a1a1a;
+    font: inherit;
+    font-size: 14px;
+}
+
+.search-form input::placeholder {
+    color: #8a8a8a;
+}
+
+.search-form button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 100%;
+    flex: none;
+    border: 0;
+    background: transparent;
+    color: #097642;
+    cursor: pointer;
+    transition: color var(--hover-time) var(--hover-ease);
+}
+
+.search-form button:hover {
+    color: #075f34;
+}
+
+#navbar li .search-form button i {
+    padding-bottom: 0;
+    font-size: 15px;
+}
+
 #navbar li i {
     font-size: 18px;
     padding-bottom: 5px;
@@ -159,7 +221,8 @@
     display: none;
 }
 
-@media (max-width: 799px) {
+/* Below 1280px the full menu (links, search, Login and Register) does not fit in one row, so it moves into the slide-in menu */
+@media (max-width: 1279px) {
     #navbar {
         position: fixed;
         top: 0;

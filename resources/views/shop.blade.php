@@ -10,8 +10,15 @@
 
     <main class="px-[8%] pt-14 pb-28 max-[600px]:px-5 max-[600px]:pt-8">
         @if ($products->isEmpty())
-            <p class="py-20 text-center text-muted">Belum ada produk.</p>
+            @if ($search !== '')
+                <p class="py-20 text-center text-muted">Tidak ada produk untuk “{{ $search }}”.</p>
+            @else
+                <p class="py-20 text-center text-muted">Belum ada produk.</p>
+            @endif
         @else
+            @if ($search !== '')
+                <p class="mb-6 text-muted">Hasil untuk “{{ $search }}”</p>
+            @endif
             <div class="grid grid-cols-4 gap-6 max-[1024px]:grid-cols-2 max-[600px]:gap-3.5">
                 @foreach ($products as $product)
                     @include('partials.product-card', ['product' => $product])
