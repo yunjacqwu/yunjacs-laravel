@@ -21,6 +21,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::view('/about', 'about')->name('about');
 Route::view('/contact', 'contact')->name('contact');
 Route::get('/shop', [ShopController::class, 'index'])->name('shop');
+Route::get('/search/suggest', [ShopController::class, 'suggest'])->name('search.suggest');
 Route::get('/product-detail', [ProductController::class, 'show'])->name('product.detail');
 
 Route::middleware('guest')->group(function () {

@@ -20,10 +20,11 @@
             <li><a class="{{ request()->is('about') ? 'active' : '' }}" href="{{ url('/about') }}">About</a></li>
             <li><a class="{{ request()->is('contact') ? 'active' : '' }}" href="{{ url('/contact') }}">Contact</a></li>
             <li class="search-item">
-                <form class="search-form" action="{{ url('/shop') }}" method="GET" role="search">
-                    <input type="search" name="q" value="{{ request('q') }}" placeholder="Search sneakers" aria-label="Search products" maxlength="100">
+                <form class="search-form" id="search-form" action="{{ url('/shop') }}" method="GET" role="search" data-suggest-url="{{ route('search.suggest') }}">
+                    <input type="search" name="q" id="search-input" value="{{ request('q') }}" placeholder="Search sneakers" aria-label="Search products" maxlength="100" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-suggest" aria-autocomplete="list">
                     <button type="submit" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
                 </form>
+                <ul class="search-suggest" id="search-suggest" role="listbox" hidden></ul>
             </li>
             @auth
                 <li id="lg-bag"><a class="{{ request()->is('cart') ? 'active' : '' }}" href="{{ url('/cart') }}" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i></a></li>
