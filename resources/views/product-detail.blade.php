@@ -48,7 +48,7 @@
         <section class="mx-auto w-[min(1180px,100%-40px)] pt-24 pb-28 max-[600px]:pt-16">
             <h2 class="mb-2 text-center text-4xl font-extrabold max-[600px]:text-[26px]">Featured Products</h2>
             <p class="mb-10 text-center text-sm text-muted">Summer Collection New Morden Design</p>
-            <div class="grid grid-cols-4 gap-6 max-[1024px]:grid-cols-2 max-[600px]:gap-3.5">
+            <div class="mx-auto grid max-w-[1000px] grid-cols-4 gap-6 max-[1024px]:grid-cols-2 max-[600px]:gap-3.5">
                 @foreach ($featured as $item)
                     @include('partials.product-card', ['product' => $item])
                 @endforeach

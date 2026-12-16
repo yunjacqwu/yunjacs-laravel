@@ -4,7 +4,7 @@
 
 @section('content')
     {{-- Hero: the Yeezy banner image, with the text on the left and the caption bottom right --}}
-    <section class="relative flex h-[660px] items-center overflow-hidden bg-[#e3e2e3] bg-cover bg-center bg-no-repeat px-[8%] py-20 max-[1280px]:bg-[position:20%_center] max-[600px]:h-auto max-[600px]:flex-col max-[600px]:items-start max-[600px]:px-5 max-[600px]:py-14" style="background-image: url({{ asset('img/home/hero.png') }})">
+    <section class="relative flex h-[840px] items-center overflow-hidden bg-[#e3e2e3] bg-cover bg-center bg-no-repeat px-[8%] py-20 max-[1280px]:bg-[position:20%_center] max-[600px]:h-auto max-[600px]:flex-col max-[600px]:items-start max-[600px]:px-5 max-[600px]:py-14" style="background-image: url({{ asset('img/home/hero.png') }})">
         <div class="relative z-10 max-w-[42%] max-[1024px]:max-w-[52%] max-[600px]:max-w-full">
             <p class="m-0 mb-2 text-base font-bold">Trade-in-Offer</p>
             <h1 class="m-0 text-[44px] font-extrabold leading-[1.1] max-[1280px]:text-4xl max-[600px]:text-[32px]">Super value deals</h1>
@@ -18,7 +18,7 @@
     <section class="px-[8%] py-20 max-[600px]:px-5 max-[600px]:py-14" aria-labelledby="featured-title">
         <h2 class="m-0 mb-10 text-center text-4xl font-extrabold max-[600px]:text-[26px]" id="featured-title">Featured Products</h2>
         <p class="-mt-7 mb-10 text-center text-sm text-muted">Summer Collection</p>
-        <div class="grid grid-cols-4 gap-6 max-[1000px]:grid-cols-3 max-[700px]:grid-cols-2 max-[600px]:gap-3">
+        <div class="mx-auto grid max-w-[1000px] grid-cols-4 gap-6 max-[1000px]:grid-cols-3 max-[700px]:grid-cols-2 max-[600px]:gap-3">
             @foreach ($featured as $product)
                 @include('partials.product-card', ['product' => $product])
             @endforeach
@@ -35,7 +35,7 @@
     <section class="px-[8%] py-20 max-[600px]:px-5 max-[600px]:py-14" aria-labelledby="arrivals-title">
         <h2 class="m-0 mb-10 text-center text-4xl font-extrabold max-[600px]:text-[26px]" id="arrivals-title">New Arrivals</h2>
         <p class="-mt-7 mb-10 text-center text-sm text-muted">Summer Collection</p>
-        <div class="grid grid-cols-4 gap-6 max-[1000px]:grid-cols-3 max-[700px]:grid-cols-2 max-[600px]:gap-3">
+        <div class="mx-auto grid max-w-[1000px] grid-cols-4 gap-6 max-[1000px]:grid-cols-3 max-[700px]:grid-cols-2 max-[600px]:gap-3">
             @foreach ($newArrivals as $product)
                 @include('partials.product-card', ['product' => $product])
             @endforeach

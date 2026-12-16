@@ -17,6 +17,117 @@ close?.addEventListener('click', (event) => {
     nav.classList.remove('active');
 });
 
+// Product names wider than their box run in one direction while the card is hovered (CSS adds a second copy of the name).
+function setupMarquee() {
+    document.querySelectorAll('.marquee').forEach((box) => {
+        box.classList.remove('is-overflowing');
+        const text = box.querySelector('.marquee-text');
+        if (text.scrollWidth <= box.clientWidth) return;
+
+        const loop = text.scrollWidth + 32; // one name plus the 32px gap before the copy
+        box.style.setProperty('--shift', `-${loop}px`);
+        box.style.setProperty('--dur', `${loop / 40}s`);
+        box.classList.add('is-overflowing');
+    });
+}
+setupMarquee();
+window.addEventListener('resize', setupMarquee);
+
+// Wishlist heart on product cards: toggles the saved state. On the wishlist page the card leaves the list.
+document.addEventListener('click', (event) => {
+    const button = event.target.closest('.wish-btn');
+    if (!button) return;
+
+    fetch(button.dataset.wishUrl, {
+        method: 'POST',
+        headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+        },
+        body: new URLSearchParams({ product_id: button.dataset.productId }),
+    })
+        .then((res) => {
+            if (res.status === 401) {
+                window.location.href = button.dataset.loginUrl;
+                return null;
+            }
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+        })
+        .then((data) => {
+            if (!data) return;
+
+            button.setAttribute('aria-pressed', String(data.saved));
+            button.classList.toggle('text-[#ef3636]', data.saved);
+            button.classList.toggle('text-ink', !data.saved);
+            button.querySelector('i').className = (data.saved ? 'fa-solid' : 'fa-regular') + ' fa-heart';
+
+            const card = button.closest('[data-wish-item]');
+            if (!data.saved && card) card.remove();
+        })
+        .catch(() => {});
+});
+
+// Cart button on product cards: open a size picker, then add one pair of that size.
+function bumpCartBadge() {
+    document.querySelectorAll('a[aria-label="Cart"]').forEach((link) => {
+        let badge = link.querySelector('.cart-badge');
+        if (!badge) {
+            badge = document.createElement('span');
+            badge.className = 'cart-badge';
+            badge.textContent = '0';
+            link.append(badge);
+        }
+        badge.textContent = Number(badge.textContent) + 1;
+    });
+}
+
+document.addEventListener('click', (event) => {
+    const cartBtn = event.target.closest('.card-cart');
+    const pick = event.target.closest('.size-pick');
+
+    document.querySelectorAll('.size-pop:not([hidden])').forEach((pop) => {
+        if (!pop.contains(event.target) && !(cartBtn && cartBtn.parentElement === pop.parentElement)) pop.hidden = true;
+    });
+
+    if (cartBtn) {
+        const pop = cartBtn.parentElement.querySelector('.size-pop');
+        pop.querySelector('.size-msg').textContent = 'Pilih ukuran';
+        pop.hidden = !pop.hidden;
+        return;
+    }
+    if (!pick) return;
+
+    const pop = pick.closest('.size-pop');
+    const button = pop.parentElement.querySelector('.card-cart');
+    const msg = pop.querySelector('.size-msg');
+
+    fetch(button.dataset.addUrl, {
+        method: 'POST',
+        headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+        },
+        body: new URLSearchParams({ product_id: button.dataset.productId, quantity: 1, size: pick.dataset.size }),
+    })
+        .then((res) => {
+            if (res.status === 401) {
+                window.location.href = button.dataset.loginUrl;
+                return;
+            }
+            if (res.ok) {
+                msg.textContent = 'Ditambahkan ke keranjang';
+                bumpCartBadge();
+                setTimeout(() => { pop.hidden = true; }, 1200);
+                return;
+            }
+            return res.json().then((data) => { msg.textContent = data.message || 'Gagal menambahkan'; });
+        })
+        .catch(() => { msg.textContent = 'Gagal menambahkan'; });
+});
+
 // Header search suggestions: product matches under the search box while typing.
 const searchForm = document.getElementById('search-form');
 

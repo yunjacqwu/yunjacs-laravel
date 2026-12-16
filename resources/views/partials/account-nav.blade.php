@@ -5,6 +5,7 @@
     $items = [
         ['key' => 'profile', 'label' => 'Dashboard', 'url' => route('profile'), 'icon' => '<svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v10H3zM13 3h8v6h-8zM3 15h8v6H3zM13 11h8v10h-8z"/></svg>'],
         ['key' => 'orders', 'label' => 'Order History', 'url' => route('orders'), 'icon' => '<i class="bi bi-arrow-repeat"></i>'],
+        ['key' => 'wishlist', 'label' => 'Wishlist', 'url' => route('wishlist'), 'icon' => '<i class="bi bi-heart"></i>'],
         ['key' => 'settings', 'label' => 'Settings', 'url' => route('settings'), 'icon' => '<i class="bi bi-gear"></i>'],
     ];
 @endphp

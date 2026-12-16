@@ -27,7 +27,8 @@
                 <ul class="search-suggest" id="search-suggest" role="listbox" hidden></ul>
             </li>
             @auth
-                <li id="lg-bag"><a class="{{ request()->is('cart') ? 'active' : '' }}" href="{{ url('/cart') }}" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i></a></li>
+                <li id="lg-wish"><a class="{{ request()->is('wishlist') ? 'active' : '' }}" href="{{ url('/wishlist') }}" aria-label="Wishlist"><i class="fa-solid fa-heart"></i></a></li>
+                <li id="lg-bag"><a class="{{ request()->is('cart') ? 'active' : '' }}" href="{{ url('/cart') }}" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i>@if ($cartCount > 0)<span class="cart-badge">{{ $cartCount }}</span>@endif</a></li>
             @endauth
             @auth
                 <li id="profile-link"><a class="{{ request()->is('profile') ? 'active' : '' }}" href="{{ url('/profile') }}" aria-label="Profile"><i class="bi bi-person-circle"></i></a></li>
@@ -43,7 +44,7 @@
 
     <div id="mobile">
         @auth
-            <a href="{{ url('/cart') }}" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i></a>
+            <a href="{{ url('/cart') }}" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i>@if ($cartCount > 0)<span class="cart-badge">{{ $cartCount }}</span>@endif</a>
         @endauth
         <i id="bar" class="fa-solid fa-bars" role="button" aria-label="Open menu"></i>
     </div>
